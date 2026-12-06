@@ -10,6 +10,7 @@ import dev.kormova.profile.CandidateProfileRepository;
 import dev.kormova.profile.Experience;
 import dev.kormova.profile.ExperienceRepository;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -46,9 +47,11 @@ public class CandidateContext {
         }
     }
 
+    /** Short read-only transaction; everything the AI prompts need is initialised before it ends (no connection held during LLM calls). */
+    @Transactional(readOnly = true)
     public Context load(Long candidateId, Long jobId) {
-        var profile = profiles.findById(candidateId).orElseThrow(() -> ApiException.badRequest("Create your candidate profile first"));
-        var job = jobId == null ? null : jobs.findById(jobId).orElseThrow(() -> ApiException.notFound("Job"));
+        var profile = profiles.findWithUserById(candidateId).orElseThrow(() -> ApiException.badRequest("Create your candidate profile first"));
+        var job = jobId == null ? null : jobs.findWithCompanyById(jobId).orElseThrow(() -> ApiException.notFound("Job"));
         var result = job == null ? null : match.score(profile, job);
         return new Context(profile, experiences.findByUserIdOrderBySortOrderAsc(candidateId), job, result);
     }

@@ -15,7 +15,6 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -85,7 +84,6 @@ public class AiController {
 
     @GetMapping("/match/{jobId}")
     @PreAuthorize("hasRole('CANDIDATE')")
-    @Transactional(readOnly = true)
     @Operation(summary = "Explainable match score for a job; ?explain=true adds an AI-written summary")
     MatchExplanation match(@PathVariable Long jobId, @RequestParam(defaultValue = "false") boolean explain, Authentication auth) {
         var ctx = contexts.load(CurrentUser.require(auth), jobId);

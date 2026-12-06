@@ -48,8 +48,17 @@ public class MockInterviewService {
                         the skill or competency; tip is one sentence on what a great answer covers.""",
                 ctx.jobBrief() + "\nCandidate gaps: " + String.join(", ", ctx.match().missingSkills()), AiQuestions.class);
         return generated.filter(q -> q.questions() != null && q.questions().size() >= 4)
-                .map(q -> new QuestionSet(job.getTitle(), job.getCompany().getName(), q.questions().stream().limit(10).toList(), "ai"))
+                .map(q -> new QuestionSet(job.getTitle(), job.getCompany().getName(), q.questions().stream()
+                        .filter(x -> x != null && x.question() != null && !x.question().isBlank())
+                        .map(MockInterviewService::normalize).limit(10).toList(), "ai"))
                 .orElseGet(() -> new QuestionSet(job.getTitle(), job.getCompany().getName(), bank(ctx), "question-bank"));
+    }
+
+    /** Small models sometimes omit fields; keep the contract stable for the UI. */
+    static Question normalize(Question q) {
+        var type = q.type() == null || q.type().isBlank() ? "technical" : q.type().toLowerCase(java.util.Locale.ROOT);
+        return new Question(q.question().trim(), type, q.focus() == null || q.focus().isBlank() ? "General" : q.focus(),
+                q.tip() == null ? "Use a concrete example and finish with a measurable result." : q.tip());
     }
 
     private List<Question> bank(CandidateContext.Context ctx) {

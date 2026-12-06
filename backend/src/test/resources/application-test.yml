@@ -1,0 +1,17 @@
+# Integration tests: real PostgreSQL 18 + pgvector (Testcontainers), no LLM, so every AI feature exercises its fallback.
+spring:
+  ai:
+    model:
+      chat: none
+      embedding: none
+kormova:
+  seed:
+    enabled: true
+  rate-limit:
+    auth-per-minute: 0
+    ai-per-minute: 0
+  storage:
+    dir: ${java.io.tmpdir}/kormova-test-uploads
+logging:
+  level:
+    root: WARN

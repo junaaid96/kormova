@@ -15,6 +15,10 @@ public interface JobRepository extends JpaRepository<Job, Long> {
     @EntityGraph(attributePaths = "company")
     Optional<Job> findBySlug(String slug);
 
+    /** Job with its company eagerly loaded, safe to use outside a transaction. */
+    @org.springframework.data.jpa.repository.EntityGraph(attributePaths = "company")
+    Optional<Job> findWithCompanyById(Long id);
+
     @EntityGraph(attributePaths = "company")
     List<Job> findByIdIn(Collection<Long> ids);
 
