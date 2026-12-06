@@ -25,6 +25,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
     private final AppProperties props;
     private final Clock clock;
 
+    @org.springframework.beans.factory.annotation.Autowired
     public RateLimitFilter(AppProperties props) {
         this(props, Clock.systemUTC());
     }
