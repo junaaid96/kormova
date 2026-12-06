@@ -32,8 +32,8 @@ import { SourceBadge } from '../../shared/ui';
           <div class="md:col-span-2"><label class="label" for="skills">Skills</label><k-tag-input [(tags)]="form.skills" inputId="skills" /></div>
           <div class="md:col-span-2 ai-card p-4 flex flex-wrap items-center gap-3">
             <k-icon name="sparkles" class="text-ai" />
-            <p class="flex-1 text-sm"><b>AI job-description writer.</b> Fill the basics above, add notes, and get a complete, inclusive draft.</p>
-            <input class="input md:w-72" [(ngModel)]="notes" name="notes" placeholder="Notes: team, stack, mission (optional)" aria-label="Notes for the AI writer" />
+            <p class="flex-1 min-w-56 text-sm"><b>AI job-description writer.</b> Fill the basics above, add notes, and get a complete, inclusive draft.</p>
+            <input class="input flex-1 min-w-48" [(ngModel)]="notes" name="notes" placeholder="Notes: team, stack, mission (optional)" aria-label="Notes for the AI writer" />
             <button type="button" class="btn btn-ai" (click)="write()" [disabled]="writing() || !form.title" data-testid="ai-write">{{ writing() ? 'Writing…' : 'Write it for me' }}</button>
             @if (draftSource()) { <k-source [source]="draftSource()" /> }
           </div>
