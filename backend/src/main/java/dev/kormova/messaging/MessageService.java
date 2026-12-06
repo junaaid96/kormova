@@ -50,20 +50,22 @@ public class MessageService {
     }
 
     @Transactional(readOnly = true)
-    public List<ThreadSummary> threads(Long userId) {
+    /** Conversations that have messages, plus {@code include} (an application the user wants to start talking about). */
+    public List<ThreadSummary> threads(Long userId, Long include) {
         var user = access.user(userId);
         List<Application> apps = user.getRole() == Role.CANDIDATE ? applications.findForCandidate(userId)
                 : user.getCompany() == null ? List.of() : applications.findForCompany(user.getCompany().getId());
         return apps.stream().map(a -> {
             var last = messages.findFirstByApplicationIdOrderByCreatedAtDesc(a.getId()).orElse(null);
-            if (last == null) return null;
+            if (last == null && !a.getId().equals(include)) return null;
             var candidate = a.getCandidate();
             var company = a.getJob().getCompany();
             var isCandidate = user.getRole() == Role.CANDIDATE;
             return new ThreadSummary(a.getId(), a.getJob().getTitle(), company.getName(), company.getBrandColor(),
                     isCandidate ? company.getName() : candidate.getFullName(),
                     isCandidate ? company.getBrandColor() : candidate.getAvatarColor(),
-                    last.getBody().length() > 120 ? last.getBody().substring(0, 117) + "..." : last.getBody(), last.getCreatedAt(),
+                    last == null ? null : last.getBody().length() > 120 ? last.getBody().substring(0, 117) + "..." : last.getBody(),
+                    last == null ? a.getCreatedAt() : last.getCreatedAt(),
                     messages.countUnread(a.getId(), userId), a.getStage().label());
         }).filter(java.util.Objects::nonNull).sorted(Comparator.comparing(ThreadSummary::lastAt).reversed()).toList();
     }

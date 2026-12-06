@@ -21,8 +21,8 @@ public class MessageController {
     }
 
     @GetMapping
-    List<ThreadSummary> threads(Authentication auth) {
-        return messages.threads(CurrentUser.require(auth));
+    List<ThreadSummary> threads(@RequestParam(required = false) Long include, Authentication auth) {
+        return messages.threads(CurrentUser.require(auth), include);
     }
 
     @GetMapping("/{applicationId}")

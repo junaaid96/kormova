@@ -75,9 +75,9 @@ export class MessagesPage implements OnInit {
   protected draft = '';
 
   ngOnInit(): void {
-    this.api.threads().subscribe((list) => {
+    const wanted = Number(this.thread()) || undefined;
+    this.api.threads(wanted).subscribe((list) => {
       this.threads.set(list);
-      const wanted = Number(this.thread());
       const t = list.find((x) => x.applicationId === wanted) ?? (window.innerWidth >= 768 ? list[0] : undefined);
       if (t) this.open(t);
     });

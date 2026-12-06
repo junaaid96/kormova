@@ -94,6 +94,9 @@ class HiringFlowIT extends IntegrationTest {
         mvc.perform(get("/api/notifications").header("Authorization", candidate)).andExpect(status().isOk())
                 .andExpect(jsonPath("$.unread", greaterThan(0)));
 
+        mvc.perform(get("/api/messages").header("Authorization", employer)).andExpect(jsonPath("$[*].applicationId", not(hasItem(appId))));
+        mvc.perform(get("/api/messages").param("include", appId.toString()).header("Authorization", employer))
+                .andExpect(jsonPath("$[*].applicationId", hasItem(appId)));
         mvc.perform(post("/api/messages/{id}", appId).header("Authorization", employer)
                         .contentType(MediaType.APPLICATION_JSON).content("{\"body\":\"Hi Sabbir, are you free this week?\"}"))
                 .andExpect(status().is2xxSuccessful());

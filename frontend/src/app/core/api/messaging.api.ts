@@ -7,8 +7,8 @@ import { MessageView, NotificationFeed, ThreadSummary } from './models';
 export class MessagingApi {
   private readonly http = inject(HttpClient);
 
-  threads() {
-    return this.http.get<ThreadSummary[]>(`${API}/messages`);
+  threads(include?: number) {
+    return this.http.get<ThreadSummary[]>(`${API}/messages`, { params: include ? { include } : {} });
   }
   thread(applicationId: number) {
     return this.http.get<MessageView[]>(`${API}/messages/${applicationId}`);

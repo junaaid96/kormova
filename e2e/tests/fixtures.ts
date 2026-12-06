@@ -60,3 +60,28 @@ export async function settle(page: Page): Promise<void> {
 export function uid(): string {
   return Date.now().toString(36).slice(-5).toUpperCase();
 }
+
+/** Signs in through the regular form (for freshly registered accounts). */
+export async function formLogin(page: Page, email: string, password: string): Promise<void> {
+  await page.goto('/login');
+  await page.getByLabel('Email').fill(email);
+  await page.getByLabel('Password').fill(password);
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await expect(page).not.toHaveURL(/\/login/);
+}
+
+export async function register(page: Page, opts: { name: string; email: string; password: string; company?: string }): Promise<void> {
+  await page.goto('/register');
+  if (opts.company) await page.getByRole('radio', { name: "I'm hiring" }).click();
+  await page.getByLabel('Full name').fill(opts.name);
+  await page.getByLabel('Email').fill(opts.email);
+  await page.getByLabel('Password').fill(opts.password);
+  if (opts.company) await page.getByLabel('Company name').fill(opts.company);
+  await page.getByRole('button', { name: 'Create account' }).click();
+  await expect(page).toHaveURL(opts.company ? /\/employer/ : /\/candidate/);
+}
+
+export const toast = (page: Page, text: string | RegExp) => page.getByRole('status').getByText(text);
+
+/** AI steps can take a while on a small local model; with no model the fallback answers instantly. */
+export const AI_TIMEOUT = 150_000;
