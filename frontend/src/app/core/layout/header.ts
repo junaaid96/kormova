@@ -35,7 +35,7 @@ import { NotificationBell } from './notification-bell';
                 <span class="hidden sm:block text-sm font-semibold">{{ u.fullName.split(' ')[0] }}</span>
               </button>
               @if (menu()) {
-                <div class="absolute right-0 mt-2 w-60 card shadow-xl p-2 animate-rise" role="menu" (click)="menu.set(false)">
+                <div class="absolute right-0 mt-2 w-60 card shadow-xl p-2 animate-rise" role="menu" tabindex="-1" (click)="menu.set(false)" (keydown.escape)="menu.set(false)">
                   <div class="px-3 py-2 border-b border-line mb-1">
                     <p class="font-semibold text-sm">{{ u.fullName }}</p>
                     <p class="text-xs text-muted">{{ u.email }} · {{ roleLabel() }}</p>
@@ -54,7 +54,7 @@ import { NotificationBell } from './notification-bell';
         </div>
       </div>
       @if (mobile()) {
-        <nav class="md:hidden border-t border-line px-4 py-2 flex flex-col" aria-label="Mobile" (click)="mobile.set(false)">
+        <nav class="md:hidden border-t border-line px-4 py-2 flex flex-col" aria-label="Mobile" tabindex="-1" (click)="mobile.set(false)" (keydown.escape)="mobile.set(false)">
           @for (l of links; track l.path) { <a [routerLink]="l.path" class="py-2 font-semibold">{{ l.label }}</a> }
           @if (auth.user()) { <a [routerLink]="auth.home()" class="py-2 font-semibold text-accent">Dashboard</a> }
         </nav>

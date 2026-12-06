@@ -113,6 +113,7 @@ export class CareerPage implements OnInit {
   private readonly candidate = inject(CandidateApi);
   private readonly toasts = inject(ToastService);
   readonly job = input<string>();
+  // eslint-disable-next-line @angular-eslint/no-input-rename -- bound from the ?tool= query parameter
   readonly toolParam = input<string>(undefined, { alias: 'tool' });
   protected readonly tool = signal<Tool>('gap');
   protected readonly jobs = signal<JobCard[]>([]);

@@ -5,7 +5,7 @@ import { ConfirmHost, Toasts } from './core/layout/overlays';
 import { LiveService } from './core/state/live.service';
 
 @Component({
-  selector: 'app-root',
+  selector: 'k-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterOutlet, RouterLink, Header, Toasts, ConfirmHost],
   template: `

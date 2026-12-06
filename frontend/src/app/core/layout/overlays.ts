@@ -31,7 +31,7 @@ export class Toasts {
   imports: [FormsModule],
   template: `
     @if (confirm.current(); as c) {
-      <div class="fixed inset-0 z-[70] bg-black/40 backdrop-blur-sm grid place-items-center p-4" (keydown.escape)="confirm.close(false)">
+      <div class="fixed inset-0 z-[70] bg-black/40 backdrop-blur-sm grid place-items-center p-4" role="presentation" (keydown.escape)="confirm.close(false)">
         <form class="card w-full max-w-md p-6 shadow-2xl animate-rise" role="alertdialog" aria-modal="true" [attr.aria-label]="c.title"
           (ngSubmit)="confirm.close(c.input !== undefined ? value() : true)">
           <h2 class="font-display text-lg font-bold">{{ c.title }}</h2>

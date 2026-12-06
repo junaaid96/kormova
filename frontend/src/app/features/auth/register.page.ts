@@ -38,6 +38,7 @@ import { Icon } from '../../shared/icon';
 export class RegisterPage implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  // eslint-disable-next-line @angular-eslint/no-input-rename -- bound from the ?role= query parameter
   readonly roleParam = input<string>(undefined, { alias: 'role' });
   protected readonly role = signal<Role>('CANDIDATE');
   protected readonly busy = signal(false);

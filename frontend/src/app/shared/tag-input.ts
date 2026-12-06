@@ -7,7 +7,7 @@ import { Icon } from './icon';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Icon],
   template: `
-    <div class="input !h-auto min-h-10 flex flex-wrap items-center gap-1.5 py-1.5" (click)="box.focus()">
+    <div class="input !h-auto min-h-10 flex flex-wrap items-center gap-1.5 py-1.5" tabindex="-1" (click)="box.focus()" (keydown.enter)="box.focus()">
       @for (t of tags(); track t) {
         <span class="inline-flex items-center gap-1 rounded-md bg-accent-soft text-accent px-2 py-0.5 text-xs font-semibold">{{ t }}
           <button type="button" (click)="remove(t); $event.stopPropagation()" [attr.aria-label]="'Remove ' + t"><k-icon name="x" [size]="12" /></button></span>

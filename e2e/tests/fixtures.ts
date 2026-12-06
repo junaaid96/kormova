@@ -25,8 +25,9 @@ export const test = base.extend<{ problems: Problems }>({
       problems.http.push(`${res.status()} ${res.request().method()} ${url}`);
     });
     await use(problems);
+    // Ignored: SSE reconnect noise, aborted requests on navigation, and Chrome logging a skipped view transition on rapid route changes.
     const consoleErrors = problems.console.filter(
-      (t) => !allowed.some((a) => t.includes(String(a.status))) && !/EventSource|ERR_INCOMPLETE_CHUNKED|net::ERR_ABORTED/.test(t),
+      (t) => !allowed.some((a) => t.includes(String(a.status))) && !/EventSource|ERR_INCOMPLETE_CHUNKED|net::ERR_ABORTED|Transition was skipped/.test(t),
     );
     expect(consoleErrors, 'console errors').toEqual([]);
     expect(problems.http, 'unexpected API errors').toEqual([]);

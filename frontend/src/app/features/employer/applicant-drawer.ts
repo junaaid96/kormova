@@ -15,7 +15,7 @@ import { Avatar, MatchRing } from '../../shared/ui';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, RouterLink, Icon, Avatar, MatchRing, AgoPipe, MoneyPipe],
   template: `
-    <div class="fixed inset-0 z-50 bg-black/30" (click)="closed.emit()"></div>
+    <button type="button" class="fixed inset-0 z-50 w-full bg-black/30 cursor-default" tabindex="-1" aria-label="Close applicant" (click)="closed.emit()"></button>
     <aside class="fixed right-0 top-0 bottom-0 z-50 w-full max-w-xl bg-surface border-l border-line shadow-2xl overflow-y-auto animate-rise" role="dialog" aria-modal="true" aria-label="Applicant" (keydown.escape)="closed.emit()">
       @if (a(); as a) {
         <header class="sticky top-0 bg-surface/95 backdrop-blur border-b border-line p-5 flex items-start gap-4">

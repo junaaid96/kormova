@@ -101,9 +101,10 @@ export class Stat {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Icon],
   template: `
-    <div class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm grid place-items-center p-4" (click)="closed.emit()" (keydown.escape)="closed.emit()">
-      <div class="card w-full shadow-2xl animate-rise max-h-[90vh] flex flex-col" [class]="wide() ? 'max-w-4xl' : 'max-w-lg'"
-        role="dialog" aria-modal="true" [attr.aria-label]="title()" (click)="$event.stopPropagation()">
+    <div class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm grid place-items-center p-4" role="presentation" (keydown.escape)="closed.emit()">
+      <button type="button" class="absolute inset-0 w-full h-full cursor-default" tabindex="-1" aria-label="Close dialog" (click)="closed.emit()"></button>
+      <div class="relative card w-full shadow-2xl animate-rise max-h-[90vh] flex flex-col" [class]="wide() ? 'max-w-4xl' : 'max-w-lg'"
+        role="dialog" aria-modal="true" [attr.aria-label]="title()">
         <header class="flex items-center justify-between px-6 py-4 border-b border-line">
           <h2 class="font-display text-lg font-bold">{{ title() }}</h2>
           <button class="btn-icon" type="button" (click)="closed.emit()" aria-label="Close"><k-icon name="x" /></button>

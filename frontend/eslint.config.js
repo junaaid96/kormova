@@ -19,7 +19,7 @@ module.exports = defineConfig([
         'error',
         {
           type: 'attribute',
-          prefix: 'app',
+          prefix: 'k',
           style: 'camelCase',
         },
       ],
@@ -27,10 +27,12 @@ module.exports = defineConfig([
         'error',
         {
           type: 'element',
-          prefix: 'app',
+          prefix: 'k',
           style: 'kebab-case',
         },
       ],
+      // `_`-prefixed names mark values deliberately dropped by object rest destructuring.
+      '@typescript-eslint/no-unused-vars': ['error', { varsIgnorePattern: '^_', argsIgnorePattern: '^_', ignoreRestSiblings: true }],
     },
   },
   {
