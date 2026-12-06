@@ -224,7 +224,7 @@ public class DemoDataSeeder implements ApplicationRunner {
     public void run(ApplicationArguments args) {
         if (users.count() > 0) return;
         var companyList = COMPANIES.stream().map(this::company).toList();
-        var admin = user("Kormova Admin", ADMIN_EMAIL, "Admin@12345", Role.ADMIN, null, "Trust & safety", "Dhaka, Bangladesh");
+        var admin = user("Kormova Admin", ADMIN_EMAIL, "Admin@123", Role.ADMIN, null, "Trust & safety", "Dhaka, Bangladesh");
         var employers = new ArrayList<User>();
         employers.add(user("Junaid Islam", EMPLOYER_EMAIL, "Employer@123", Role.EMPLOYER, companyList.getFirst(), "Head of Talent at Nimbus Labs", "Dhaka, Bangladesh"));
         String[][] recruiters = {{"Grace Lim", "Talent Partner"}, {"Oliver Bennett", "Engineering Manager"}, {"Anna Schmidt", "Recruiting Lead"},
@@ -335,7 +335,7 @@ public class DemoDataSeeder implements ApplicationRunner {
     }
 
     private User candidate(PersonSeed s) {
-        var password = CANDIDATE_EMAIL.equals(s.email()) ? "Candidate@123" : "Candidate@123";
+        var password = "Candidate@123";
         var u = user(s.name(), s.email(), password, Role.CANDIDATE, null, s.headline(), s.location());
         var p = new CandidateProfile();
         p.setUser(u);

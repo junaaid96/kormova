@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /candidate/
+Disallow: /employer/
+Disallow: /admin/
+Sitemap: /api/seo/sitemap.xml
