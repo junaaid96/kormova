@@ -28,7 +28,7 @@ public class SeoController {
     @Transactional(readOnly = true)
     public String sitemap() {
         var sb = new StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
-        for (var path : new String[]{"/", "/jobs", "/companies", "/insights"}) url(sb, siteUrl + path, null);
+        for (var path : new String[]{"/", "/jobs", "/companies", "/salaries"}) url(sb, siteUrl + path, null);
         for (var j : jobs.findByStatus(JobStatus.PUBLISHED)) {
             url(sb, siteUrl + "/jobs/" + j.getSlug(), j.getUpdatedAt().atOffset(ZoneOffset.UTC).toLocalDate().toString());
         }

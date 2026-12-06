@@ -65,7 +65,7 @@ type MultiKey = (typeof MULTI)[number];
             <label class="label uppercase tracking-wider" for="minSalary">Minimum salary (USD / month)</label>
             <select id="minSalary" class="input" [ngModel]="filters().minSalary" (ngModelChange)="apply({ minSalary: $event, page: 0 })">
               <option [ngValue]="null">Any</option>
-              @for (s of [1000, 2000, 3000, 4000, 6000, 8000]; track s) { <option [ngValue]="s">${{ s / 1000 }}k+</option> }
+              @for (s of [1000, 2000, 3000, 4000, 6000, 8000]; track s) { <option [ngValue]="s">\${{ s / 1000 }}k+</option> }
             </select>
           </div>
           <div>

@@ -1,0 +1,74 @@
+# Kormova — full stack in containers.
+#   docker compose up -d --build            -> PostgreSQL 18 + pgvector, Spring Boot API, Angular app   (http://localhost:4202)
+#   docker compose --profile ai up -d       -> + Ollama (then: docker compose exec ollama ollama pull qwen2.5:3b && ... pull nomic-embed-text)
+#   DOCKER_OLLAMA_URL=http://host.docker.internal:11434 docker compose up -d   -> use an Ollama already running on the host
+#   docker compose up -d postgres           -> database only, for running backend/frontend natively
+#   docker compose down                     -> stop (data kept in volumes; add -v to wipe)
+# Settings come from .env (safe defaults); the values under `environment:` adapt them to the container network.
+# Without any reachable model every AI feature falls back to its deterministic engine, so the app always works.
+name: kormova
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kormova
+      POSTGRES_USER: kormova
+      POSTGRES_PASSWORD: kormova
+    ports:
+      # Host port 5435 so it never clashes with a native PostgreSQL (5432) or sibling projects (5433, 5434).
+      - "127.0.0.1:${POSTGRES_PORT:-5435}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kormova -d kormova"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/kormova
+      SERVER_PORT: 8080
+      STORAGE_DIR: /app/data/uploads
+      CORS_ORIGINS: http://localhost:${FRONTEND_PORT:-4202}
+      SITE_URL: http://localhost:${FRONTEND_PORT:-4202}
+      # Interview times, "posted 2 days ago" and analytics follow this zone, e.g. TZ=Asia/Dhaka docker compose up -d. Defaults to UTC.
+      TZ: ${TZ:-UTC}
+      OLLAMA_BASE_URL: ${DOCKER_OLLAMA_URL:-http://ollama:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - uploads:/app/data/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${BACKEND_PORT:-8082}:8080"
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-4202}:8080"
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ai"]
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  pgdata:
+  uploads:
+  ollama:

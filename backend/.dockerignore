@@ -1,5 +1,6 @@
 target/
-data/
 .idea/
 *.iml
 HELP.md
+data/
+uploads/
