@@ -47,7 +47,7 @@ export class ChartView implements OnDestroy {
 export function lineConfig(labels: string[], data: number[], name: string, color = PALETTE[0]): ChartConfiguration {
   return {
     type: 'line',
-    data: { labels, datasets: [{ label: name, data, borderColor: color, backgroundColor: color + '22', fill: true, tension: 0.35, pointRadius: 0 }] },
+    data: { labels, datasets: [{ label: name, data, borderColor: color, backgroundColor: color + '22', fill: true, tension: 0.3, cubicInterpolationMode: 'monotone', pointRadius: 0 }] },
     options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { grid: { display: false } } } },
   };
 }

@@ -46,7 +46,7 @@ import { EmptyState, Modal } from '../../shared/ui';
           <div><label class="label" for="acat">Category</label><select id="acat" class="input" [(ngModel)]="f.category" name="category"><option [ngValue]="null">Any</option>@for (c of categories; track c[0]) { <option [value]="c[0]">{{ c[1] }}</option> }</select></div>
           <div><label class="label" for="amode">Work mode</label><select id="amode" class="input" [(ngModel)]="f.workMode" name="workMode"><option [ngValue]="null">Any</option>@for (c of modes; track c[0]) { <option [value]="c[0]">{{ c[1] }}</option> }</select></div>
           <div><label class="label" for="alevel">Level</label><select id="alevel" class="input" [(ngModel)]="f.experienceLevel" name="level"><option [ngValue]="null">Any</option>@for (c of levels; track c[0]) { <option [value]="c[0]">{{ c[1] }}</option> }</select></div>
-          <div><label class="label" for="asal">Min salary</label><input id="asal" type="number" class="input" [(ngModel)]="f.minSalary" name="minSalary" /></div>
+          <div><label class="label" for="asal">Min salary (USD / month)</label><input id="asal" type="number" class="input" [(ngModel)]="f.minSalary" name="minSalary" /></div>
           <div class="col-span-2"><label class="label" for="aloc">Location</label><input id="aloc" class="input" [(ngModel)]="f.location" name="location" /></div>
           <div class="col-span-2 flex justify-end gap-2"><button type="button" class="btn btn-ghost" (click)="form.set(null)">Cancel</button><button class="btn btn-primary" type="submit">Save alert</button></div>
         </form>

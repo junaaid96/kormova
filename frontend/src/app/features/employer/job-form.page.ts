@@ -46,7 +46,7 @@ import { SourceBadge } from '../../shared/ui';
           <div><label class="label" for="benefits">Benefits <span class="font-normal">(one per line)</span></label><textarea id="benefits" class="input" rows="4" [(ngModel)]="form.benefits" name="benefits"></textarea></div>
         </section>
         <section class="card p-6 grid md:grid-cols-4 gap-4">
-          <div><label class="label" for="smin">Salary min (USD/yr)</label><input id="smin" type="number" min="0" class="input" [(ngModel)]="form.salaryMin" name="smin" (ngModelChange)="check$.next()" /></div>
+          <div><label class="label" for="smin">Salary min (USD / month)</label><input id="smin" type="number" min="0" class="input" [(ngModel)]="form.salaryMin" name="smin" (ngModelChange)="check$.next()" /></div>
           <div><label class="label" for="smax">Salary max</label><input id="smax" type="number" min="0" class="input" [(ngModel)]="form.salaryMax" name="smax" (ngModelChange)="check$.next()" /></div>
           <div><label class="label" for="openings">Openings</label><input id="openings" type="number" min="1" max="100" class="input" [(ngModel)]="form.openings" name="openings" /></div>
           <div><label class="label" for="expires">Closes on</label><input id="expires" type="date" class="input" [(ngModel)]="form.expiresAt" name="expires" /></div>

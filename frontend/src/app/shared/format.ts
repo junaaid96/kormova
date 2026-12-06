@@ -16,8 +16,8 @@ function trim(n: number): string {
 
 export function salaryRange(min?: number | null, max?: number | null, currency = 'USD'): string {
   if (!min && !max) return 'Salary not disclosed';
-  if (min && max) return min === max ? `${money(min, currency)}/yr` : `${money(min, currency)} – ${money(max, currency)}/yr`;
-  return min ? `From ${money(min, currency)}/yr` : `Up to ${money(max, currency)}/yr`;
+  if (min && max) return min === max ? `${money(min, currency)}/mo` : `${money(min, currency)} – ${money(max, currency)}/mo`;
+  return min ? `From ${money(min, currency)}/mo` : `Up to ${money(max, currency)}/mo`;
 }
 
 export function relativeTime(iso: string | null | undefined, now = Date.now()): string {

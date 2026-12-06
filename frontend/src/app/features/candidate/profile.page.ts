@@ -57,7 +57,7 @@ import { Modal, SourceBadge } from '../../shared/ui';
           <h2 class="md:col-span-3 font-bold">What you're looking for</h2>
           <div><label class="label" for="desiredTitle">Desired title</label><input id="desiredTitle" class="input" [(ngModel)]="form.desiredTitle" name="desiredTitle" /></div>
           <div><label class="label" for="years">Years of experience</label><input id="years" type="number" min="0" max="60" class="input" [(ngModel)]="form.yearsExperience" name="years" /></div>
-          <div><label class="label" for="salary">Desired salary (USD / yr)</label><input id="salary" type="number" min="0" class="input" [(ngModel)]="form.desiredSalary" name="salary" /></div>
+          <div><label class="label" for="salary">Desired salary (USD / month)</label><input id="salary" type="number" min="0" class="input" [(ngModel)]="form.desiredSalary" name="salary" /></div>
           <div><label class="label" for="mode">Preferred work mode</label>
             <select id="mode" class="input" [(ngModel)]="form.preferredWorkMode" name="mode"><option [ngValue]="null">No preference</option><option value="REMOTE">Remote</option><option value="HYBRID">Hybrid</option><option value="ONSITE">On-site</option></select></div>
           <label class="flex items-center gap-2 text-sm font-semibold md:col-span-2 mt-6"><input type="checkbox" class="size-4 accent-[var(--accent)]" [(ngModel)]="form.openToWork" name="open" /> Open to work — let employers find me in talent recommendations</label>

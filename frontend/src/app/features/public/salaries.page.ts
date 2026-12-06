@@ -15,7 +15,7 @@ import { MoneyPipe } from '../../shared/pipes';
     <div class="mx-auto max-w-7xl px-4 py-10">
       <p class="eyebrow">Salary transparency</p>
       <h1 class="text-3xl font-bold mt-1">What roles really pay</h1>
-      <p class="text-muted mt-1 max-w-2xl">Percentiles computed live from every published job that discloses a salary. Filter to compare.</p>
+      <p class="text-muted mt-1 max-w-2xl">Monthly USD percentiles computed live from every published job that discloses a salary. Filter to compare.</p>
       <div class="mt-6 flex flex-wrap gap-3">
         <select class="input w-52" [(ngModel)]="category" (ngModelChange)="load()" aria-label="Category">
           <option value="">All categories</option>@for (o of taxonomy()?.categories ?? []; track o.value) { <option [value]="o.value">{{ o.label }}</option> }</select>
@@ -27,7 +27,7 @@ import { MoneyPipe } from '../../shared/pipes';
       @if (data(); as d) {
         <div class="mt-6 card p-6">
           <div class="flex flex-wrap items-end justify-between gap-4">
-            <div><p class="text-sm text-muted">Median yearly salary</p><p class="font-display text-5xl font-bold">{{ d.median | money }}</p>
+            <div><p class="text-sm text-muted">Median monthly salary</p><p class="font-display text-5xl font-bold">{{ d.median | money }}</p>
               <p class="text-xs text-muted mt-1">from {{ d.sampleSize }} jobs · {{ d.jobsWithoutSalary }} jobs hide their salary</p></div>
             @if (d.remotePremiumPercent !== null && d.remotePremiumPercent !== undefined) {
               <span class="badge" data-tone="violet">Remote premium {{ d.remotePremiumPercent >= 0 ? '+' : '' }}{{ d.remotePremiumPercent }}%</span>

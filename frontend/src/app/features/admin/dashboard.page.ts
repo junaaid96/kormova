@@ -52,7 +52,7 @@ export class AdminDashboardPage implements OnInit {
     const s = this.d()?.signupsPerDay ?? [];
     const a = this.d()?.applicationsPerDay ?? [];
     const cfg = lineConfig(s.map((x) => x.date.slice(5)), s.map((x) => x.value), 'Signups');
-    cfg.data.datasets.push({ label: 'Applications', data: a.map((x) => x.value), borderColor: PALETTE[1], backgroundColor: PALETTE[1] + '22', fill: true, tension: 0.35, pointRadius: 0 } as never);
+    cfg.data.datasets.push({ label: 'Applications', data: a.map((x) => x.value), borderColor: PALETTE[1], backgroundColor: PALETTE[1] + '22', fill: true, tension: 0.3, cubicInterpolationMode: 'monotone', pointRadius: 0 } as never);
     cfg.options = { ...cfg.options, plugins: { legend: { display: true } } };
     return cfg;
   });
